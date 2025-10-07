@@ -1,11 +1,13 @@
 # This file contains ice-penetrating radar reflector LAYER for the Thwaites Glacier, collected in 2004/2005 as part of the AGASEA expedition.
 # This data set is linked to PH.D thesis Leuro E., 2014 "Spatial and temporal distributions of accumulation rates on the catchment of Thwaites Glacier, West Antarctica", University of Texas at Austin
 # https://repositories.lib.utexas.edu/handle/2152/30455
-# The IRH was traced semi-automatically by Erick Leuro using Schlumberger's GeoFrame IESX software and picker.
+# The IRH was traced semi-automatically by Erick Leuro using Schlumberger's Geoframe  software and picker.
 # Depths were calculated using a 2 way velocity in ice of 84.5 m/microsecond, and no firn correction. 
 #
 # Funding for this work was from NSF OPP grants ANT-0230197, ANT-0636724 and the G. Unger Vetlesen Foundation.
 # This dataset was created by Duncan Young on DATE.
+#
+# Isochron age: AGE (+/- UNCERTAINTY ) years.
 # 
 # Length of header: LENGTH lines 
 # Not_a_number: Missing values have been replaced by "none" (timestamp) or "nan".
