@@ -9,16 +9,36 @@ TPRO=$WAIS/targ/tpro
 tmp=`mktemp -d $WAIS/tmp/layers.XXXXXX`
 
 rad=pik1
+layers=("lay1_e_1" "lay2_e_l")
 
-for layer in lay1_e_1 lay2_e_l
+for layer in ${layers[@]} 
 do
 
-out=$TARG/THW_LEURO_SHALLOW_`echo ${layer} | cut -d '_' -f 1 | cut -c 4`.csv
+case $layer in 
+    "lay1_e_1") 
+        outname=1
+        outage=548
+        outuncert=20
+     ;;
+    "lay2_e_l") 
+        outname=2
+        outage=725
+        outuncert=20
+     ;;
+     *)
+     echo fail on $layer
+     exit
+     ;;
+esac
+
+out=$TARG/THW_LEURO_SHALLOW_${outname}.csv
 
 cat header.txt \
-    | sed s@LAYER@"${layer}"@g  \
+    | sed s@LAYER@"${outname} (${layer})"@g  \
     | sed s@DATE@"`date`"@g \
     | sed s@LENGTH@"`wc -l header.txt`"@g \
+    | sed s@AGE@"${outage}"@g \
+    | sed s@UNCERTAINTY@"${outuncert}"@g \
     > $out
 
 for PST in `cat pst_list`
@@ -45,6 +65,7 @@ do
                 | peony -2xy -pps71s \
                 | awk '{print $3,$4,$5, $0}' \
                 | ztim2time \
+                | awk '$7 > 50' \
                 | awk '{print $1, $8, $9, $2, $3, $17, $10, $12, $7, pst, rad}{d+=(sqrt(($2-x)^2 + ($3-y)^2))}{x=$2; y=$3}' pst=$pst rad=$rad | tr ' ' ',' >> $out
 
              else
@@ -67,6 +88,7 @@ do
     done
     
 done
+
 
 ./plot_layers.sh
 
