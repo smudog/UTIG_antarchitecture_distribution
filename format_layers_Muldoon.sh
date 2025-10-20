@@ -45,7 +45,7 @@ esac
 
 echo $layer $outname
 
-out=$TARG/THW_MULDOON_DEEP_LAYER_${outname}.csv
+out=$TARG/THW_MULDOON_DEEP_LAYER_ANTARCHITECTURE_${outname}.csv
 
 cat header_Muldoon.txt \
     | sed s@LAYER@"${outname} (${layer})"@g  \
@@ -55,7 +55,7 @@ cat header_Muldoon.txt \
     | sed s@UNCERTAINTY@"${outuncert}"@g \
     > $out
 
-for PST in `cat pst_list.deep`
+for PST in `cat pst_list.deep_full`
 do
     pst=`echo $PST | tr '/' '_'`
 
@@ -102,14 +102,15 @@ do
 #      else
                 cat $tmp/layer.xyz \
                 | gmt grdtrack -G${thk} -G${bed} \
-                | awk '{print $3","$4","$5, $0}' \
+                | awk '{print $5,$6,$7, $0}' \
                 | ztim2time \
-                | awk '{if($10=="NaN")print $1, $8, $9, $2, $3, $17, $18, $19, $7, pst, rad, "bed_interpolated"; else print $1, $8, $9, $2, $3, $17, $10, $12, $7, pst, rad, "bed_radar"}{d+=(sqrt(($2-x)^2 + ($3-y)^2))}{x=$2; y=$3}' pst=$pst rad=$rad \
+                | awk '{if($10=="NaN")print pst, $1, $10, $11, $2, $3, name, $9/84.5, $9, $4, $15, $5, rad, $19, $13, "bed_interpolated"; else print pst, $1, $10, $11, $2, $3, name, $9/84.5, $9, $12, $15, $16, rad, $19, $13, "bed_radar"}{d+=(sqrt(($2-x)^2 + ($3-y)^2))}{x=$2; y=$3}' pst=$pst rad=$rad name=WAIS_MULDOON_$outname \
+                | awk '$8<64' \
                 | tr ' ' ',' >> $out
      # fi
 
              else
-                echo "$PST $layer has no measurments ($count)"
+                echo "$PST $layer has no measurements ($count)"
                 continue
              fi
          else

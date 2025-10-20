@@ -11,17 +11,20 @@
 # 
 # Length of header: LENGTH lines 
 # Not_a_number: Missing values have been replaced by "none" (timestamp) or "nan".
-# Field 1: timestamp = ISO 8601 timestamp 
-# Field 2: lon = longitude in degrees (standard sign convention) 
-# Field 3: lat = latitude in degrees (standard sign convention)
-# Field 4: x = x coordinate in polar stereographic 71 S (EPSG:3031) 
-# Field 5: y = y coordinate in polar stereographic 71 S (EPSG:3031)
-# Field 6: distance_m = distance along track of the radar transect, in meters 
-# Field 7: thk_m = ice thickness measured from the radar data, in meters
-# Field 8: bedelv_mABSL = bed elevation (ellipsoid height) measured from the radar + GPS data, in meters above sea level
-# Field 9: IRHdepth_m = IRH depth from the surface, in meters
-# Field 10: line = radar transect name
-# Field 11: processing = radar system (and processing type in the case of HiCARS)
-# Field 12: bed_flag = source of bed elevation data (bed_radar is from this transect, bed_interpolated is from BedMachineAntarctica_2020-07-15_v02.nc) 
-# 
-#timestamp,lon,lat,x,y,distance_m,thk_m,bedelv_mABSL,IRHdepth_m,line,processing,bed_flag
+# Field 1: line = radar transect name
+# Field 2: timestamp = ISO 8601 timestamp 
+# Field 3: lon = longitude in degrees (standard sign convention) 
+# Field 4: lat = latitude in degrees (standard sign convention)
+# Field 5: x = x coordinate in polar stereographic 71 S (EPSG:3031) 
+# Field 6: y = y coordinate in polar stereographic 71 S (EPSG:3031)
+# Field 7: name = name of internal radar horizon
+# Field 8: delay = delay after surface to IRH, in microseconds
+# Field 9: depth = depth below surface of IRH assuming a velocity of light in ice of 84.5 m/microsec, and no firn correction
+# Field 10: thk = ice thickness measured from the radar data, in meters
+# Field 11: srfelv = surface elevation (ellipsoid height) measured from the radar + GPS data, in meters above sea level (WGS-84)
+# Field 12: bedelv = bed elevation (ellipsoid height) measured from the radar + GPS data, in meters above sea level (WGS-84)
+# Field 13: processing = radar system (and processing type in the case of HiCARS)
+# Field 14: distance_m = distance along track of the radar transect, in meters 
+# Field 15: range = range from aircraft to surface, in meters
+# Field 16: bed_flag = source of bed elevation data (bed_radar is from this transect, bed_interpolated is from BedMachineAntarctica_2020-07-15_v02.nc) 
+line,timestamp,lon,lat,x,y,name,delay,depth,thk,srf,bed,processing,distance_m,range,bed_flag
