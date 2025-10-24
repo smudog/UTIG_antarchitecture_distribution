@@ -104,7 +104,7 @@ do
                 | gmt grdtrack -G${thk} -G${bed} \
                 | awk '{print $5,$6,$7, $0}' \
                 | ztim2time \
-                | awk '{if($10=="NaN")print pst, $1, $10, $11, $2, $3, name, $9/84.5, $9, $4, $15, $5, rad, $19, $13, "bed_interpolated"; else print pst, $1, $10, $11, $2, $3, name, $9/84.5, $9, $12, $15, $16, rad, $19, $13, "bed_radar"}{d+=(sqrt(($2-x)^2 + ($3-y)^2))}{x=$2; y=$3}' pst=$pst rad=$rad name=WAIS_MULDOON_$outname \
+                | awk '{if($10=="NaN")print pst, $1, $10, $11, $2, $3, name, $9/84.5, $9, $4, $15, $5, rad, $19, $13, "bed_interpolated"; else print pst, $1, $10, $11, $2, $3, name, $9/84.5, $9, $12, $15, $14, rad, $19, $13, "bed_radar"}{d+=(sqrt(($2-x)^2 + ($3-y)^2))}{x=$2; y=$3}' pst=$pst rad=$rad name=WAIS_MULDOON_$outname \
                 | awk '$8<64' \
                 | tr ' ' ',' >> $out
      # fi
